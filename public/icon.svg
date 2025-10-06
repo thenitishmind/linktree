@@ -1,0 +1,86 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Main gradient for background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Tree gradient -->
+    <linearGradient id="treeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Trunk gradient -->
+    <linearGradient id="trunkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#92400e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#78350f;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Text gradient -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Soft shadow -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="rgba(0,0,0,0.3)"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradient)" stroke="rgba(16,185,129,0.3)" stroke-width="4"/>
+  
+  <!-- Tree structure -->
+  <!-- Main trunk -->
+  <rect x="240" y="320" width="32" height="120" rx="16" fill="url(#trunkGradient)" filter="url(#shadow)"/>
+  
+  <!-- Tree foliage layers (creating depth) -->
+  <!-- Bottom layer -->
+  <ellipse cx="256" cy="280" rx="80" ry="60" fill="url(#treeGradient)" opacity="0.8" filter="url(#shadow)"/>
+  
+  <!-- Middle layer -->
+  <ellipse cx="256" cy="240" rx="70" ry="50" fill="url(#treeGradient)" opacity="0.9" filter="url(#shadow)"/>
+  
+  <!-- Top layer -->
+  <ellipse cx="256" cy="200" rx="60" ry="40" fill="url(#treeGradient)" filter="url(#shadow)"/>
+  
+  <!-- Branch connections (subtle lines) -->
+  <path d="M256 320 L220 260 M256 320 L292 260 M256 300 L200 240 M256 300 L312 240" 
+        stroke="url(#trunkGradient)" stroke-width="3" opacity="0.6"/>
+  
+  <!-- Decorative leaves/nodes -->
+  <circle cx="200" cy="240" r="8" fill="#22c55e" opacity="0.8" filter="url(#glow)"/>
+  <circle cx="312" cy="240" r="8" fill="#22c55e" opacity="0.8" filter="url(#glow)"/>
+  <circle cx="220" cy="200" r="6" fill="#16a34a" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="292" cy="200" r="6" fill="#16a34a" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="256" cy="180" r="5" fill="#15803d" filter="url(#glow)"/>
+  
+  <!-- Central "NS" text integrated into the tree -->
+  <text x="256" y="250" font-family="Arial, sans-serif" font-size="48" font-weight="bold" 
+        text-anchor="middle" dominant-baseline="middle" fill="url(#textGradient)" filter="url(#glow)">NS</text>
+  
+  <!-- Subtle connecting lines to represent links/network -->
+  <circle cx="180" cy="180" r="3" fill="rgba(59,130,246,0.6)" filter="url(#glow)"/>
+  <circle cx="332" cy="180" r="3" fill="rgba(139,92,246,0.6)" filter="url(#glow)"/>
+  <circle cx="160" cy="300" r="3" fill="rgba(236,72,153,0.6)" filter="url(#glow)"/>
+  <circle cx="352" cy="300" r="3" fill="rgba(16,185,129,0.6)" filter="url(#glow)"/>
+  
+  <!-- Connecting lines -->
+  <path d="M180 180 L220 200 M332 180 L292 200 M160 300 L200 280 M352 300 L312 280" 
+        stroke="rgba(255,255,255,0.2)" stroke-width="1" opacity="0.5"/>
+</svg>
